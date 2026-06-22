@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container" style="width: 80%; max-width: 800px;">
+        <h1 id="tituloNasa">Carregando...</h1>
+        <img id="imagemNasa" style="width: 100%; border-radius: 8px;">
+        <p id="descricaoNasa" style="text-align: justify; margin-top: 15px;"></p>
+        <button onclick="carregarFotoNasa()">Atualizar Foto</button>
+    </div>
+    <script>
+        async function carregarFotoNasa() {
+            const apiKey = '9DfIcTJaWLd5u88NMfxC7XisaGaYZ8HhxxVcdndG'; // Use sua chave de API da NASA
+            const url = `https://api.nasa.gov/planetary/apod?api_key=${apiKey}`;
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`Erro HTTP: ${response.status}`);
+                }
+                const data = await response.json();
+                
+                if (data.url) {
+                    document.getElementById('tituloNasa').innerText = data.title || 'Sem título';
+                    document.getElementById('imagemNasa').src = data.url;
+                    document.getElementById('descricaoNasa').innerText = data.explanation || 'Sem descrição';
+                } else {
+                    throw new Error('Resposta inválida da API');
+                }
+            } catch (error) {
+                console.error("Erro ao carregar dados da NASA:", error);
+                document.getElementById('tituloNasa').innerText = 'Erro ao carregar';
+                document.getElementById('descricaoNasa').innerText = 'Verifique se tem internet ou obtenha uma chave de API em: https://api.nasa.gov/';
+            }
+        }
+        // Carrega automaticamente ao abrir a página
+        carregarFotoNasa();
+    </script>
+</body>
+ 
+</html>

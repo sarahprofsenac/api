@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login com Google - Simples (JS)</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="card">
+        <h1>Login com Google (apenas front-end)</h1>
+        <p>Esta versão é simplificada para fins didáticos. Configure apenas o `CLIENT_ID`.</p>
+
+        <div id="button-area"></div>
+
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
+            <button id="choose-account" class="btn alt">Escolher conta</button>
+            <button id="signout" class="btn alt">Sair</button>
+        </div>
+
+        <div id="user-info" class="user" style="margin-top:18px"></div>
+        <div class="note">Sem backend — o token retornado é apenas exibido localmente.</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

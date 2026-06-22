@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Maps API</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="map-section">
+            <div id="map"></div>
+        </div>
+
+        <div class="search-section">
+            <h1>Buscar Locais</h1>
+            <div id="error-message"></div>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Busque por um local, restaurante, etc..." />
+                <button id="search-btn">Buscar</button>
+            </div>
+            <div id="results-list" class="results-list"></div>
+        </div>
+    </div>
+
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBDTU2ZFjS4jR3i6oEz_ughzmSuGK5u5TY&libraries=places&callback=initMap">
+    </script>
+    <script src="app.js"></script>
+</body>
+
+</html>

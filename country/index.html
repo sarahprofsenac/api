@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API de Piadas</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background-color: #f4f4f4;
+        }
+
+        .card{
+            width: 500px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        button{
+            padding: 10px 20px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1>😂 Gerador de Piadas</h1>
+
+    <div class="card">
+        <h2 id="pergunta">Clique no botão para carregar uma piada</h2>
+        <p id="resposta"></p>
+
+        <button onclick="carregarPiada()">
+            Nova Piada
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
